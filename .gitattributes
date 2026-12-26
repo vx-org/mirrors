@@ -1,0 +1,11 @@
+* text=auto eol=lf
+source-builds/** text eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.tar.zst binary
+*.tar.xz binary
+*.tar.gz binary
+*.zip binary

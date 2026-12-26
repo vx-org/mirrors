@@ -14,6 +14,7 @@ SOURCE_URL="https://ffmpeg.org/releases/ffmpeg-7.1.6.tar.xz"
 SOURCE_SHA256="d1406dea139dba8b99409d78222272fe25fe30cc5dad7e11c70874f45e4ed17f"
 
 mkdir -p "$WORK_DIR/src" "$WORK_DIR/build" "$WORK_DIR/dist" "$WORK_DIR/out"
+WORK_DIR="$(cd "$WORK_DIR" && pwd)"
 TARBALL="$WORK_DIR/src/ffmpeg-${VERSION}.tar.xz"
 
 if [[ ! -f "$TARBALL" ]]; then

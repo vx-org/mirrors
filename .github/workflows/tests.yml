@@ -4,14 +4,20 @@ on:
   pull_request:
     paths:
       - "scripts/**"
+      - "source-builds/**"
+      - "mirrors/ffmpeg/sync.yml"
       - "tests/**"
       - ".github/workflows/tests.yml"
+      - ".gitattributes"
   push:
     branches: [main]
     paths:
       - "scripts/**"
+      - "source-builds/**"
+      - "mirrors/ffmpeg/sync.yml"
       - "tests/**"
       - ".github/workflows/tests.yml"
+      - ".gitattributes"
 
 permissions:
   contents: read
@@ -27,4 +33,4 @@ jobs:
       - name: Run offline release lookup tests
         run: python3 -m unittest discover -s tests -v
       - name: Check Python syntax
-        run: python3 -m py_compile scripts/sync-tool.py tests/test_sync_tool.py
+        run: python3 -m py_compile scripts/sync-tool.py source-builds/ffmpeg/package.py source-builds/ffmpeg/verify_bundle.py tests/test_sync_tool.py tests/test_source_build_contract.py
