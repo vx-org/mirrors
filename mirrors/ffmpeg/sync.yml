@@ -1,7 +1,11 @@
-# Mirror config for ffmpeg
+# Mirror config for ffmpeg (third-party prebuilt archive — NOT self-built)
 #
 # Official source: https://ffmpeg.org/download.html
 # Upstream builds: BtbN/FFmpeg-Builds (all assets live in the "latest" release)
+#
+# Note: BtbN LGPL builds are configured with --enable-version3 and ship an
+# LGPL-3.0 LICENSE.txt. For an opt-in pinned-source LGPL-2.1-or-later build
+# recipe, see source-builds/ffmpeg/.
 #
 # BtbN asset format (versioned builds):
 #   ffmpeg-n{version}-latest-{platform}-lgpl-{version}.{ext}
@@ -32,6 +36,6 @@ upstream:
 
 tag_prefix: "ffmpeg-"
 keep_versions: 0
-license: LGPL-2.1
+license: LGPL-3.0-or-later
 source_url: https://ffmpeg.org/download.html
 upstream_license_url: https://github.com/BtbN/FFmpeg-Builds/blob/master/LICENSE
