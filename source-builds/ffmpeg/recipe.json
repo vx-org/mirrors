@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "tool": "ffmpeg",
+  "version": "7.1.6",
+  "build_id": "ffmpeg-7.1.6-vxbuild.1",
+  "build_revision": 1,
+  "build_origin": "source_build",
+  "release_date": "2026-12-01",
+  "upstream_manifest": "https://ffmpeg.org/releases/ffmpeg-7.1.6.tar.xz.asc",
+  "compatibility": {
+    "rez_next": ">=0.3.9",
+    "vx_rez_adapter": ">=0.1.0"
+  },
+  "package": {
+    "definition": {
+      "source": "package.py",
+      "sha256": "dc62a2091c7d09cae8154eeff8f4e70cdde190a00bd736908047750b6176ac0e"
+    },
+    "description": "FFmpeg built from pinned official source under LGPL-2.1-or-later",
+    "tools": [
+      "ffmpeg",
+      "ffprobe"
+    ],
+    "path_entries": [
+      "payload/bin"
+    ],
+    "smoke_test": {
+      "command": [
+        "{root}/payload/bin/ffmpeg{exe}",
+        "-version"
+      ],
+      "expect": "ffmpeg version 7.1.6-vxbuild.1",
+      "timeout_seconds": 60
+    }
+  },
+  "provenance": {
+    "repository": "https://github.com/FFmpeg/FFmpeg",
+    "revision": "bfc1195a2bc9b3d88cd4d1fddfb23193a6ef08ee",
+    "license": "LGPL-2.1-or-later",
+    "source_url": "https://ffmpeg.org/releases/ffmpeg-7.1.6.tar.xz",
+    "source_sha256": "d1406dea139dba8b99409d78222272fe25fe30cc5dad7e11c70874f45e4ed17f",
+    "signature_url": "https://ffmpeg.org/releases/ffmpeg-7.1.6.tar.xz.asc",
+    "external_libraries": []
+  },
+  "configure_flags": [
+    "--arch=x86_64",
+    "--target-os=mingw32",
+    "--enable-static",
+    "--disable-shared",
+    "--disable-gpl",
+    "--disable-nonfree",
+    "--disable-version3",
+    "--disable-autodetect",
+    "--disable-x86asm",
+    "--disable-doc",
+    "--disable-debug",
+    "--disable-ffplay",
+    "--extra-version=vxbuild.1",
+    "--extra-ldflags=-static -static-libgcc",
+    "--disable-everything",
+    "--enable-ffmpeg",
+    "--enable-ffprobe",
+    "--enable-protocol=file,pipe",
+    "--enable-demuxer=rawvideo,pcm_s16le,wav,mov,matroska,image2,lavfi",
+    "--enable-muxer=rawvideo,pcm_s16le,wav,mp4,matroska,image2,null,hash,framemd5",
+    "--enable-decoder=rawvideo,pcm_s16le,mpeg4,h264,aac,png,mjpeg",
+    "--enable-encoder=rawvideo,pcm_s16le,mpeg4,aac,mjpeg",
+    "--enable-parser=h264,mpeg4video,aac,mpegaudio",
+    "--enable-filter=testsrc,testsrc2,sine,color,null,scale,format,aresample,anull",
+    "--enable-indev=lavfi",
+    "--enable-swscale",
+    "--enable-swresample",
+    "--enable-avfilter",
+    "--enable-avformat",
+    "--enable-avcodec",
+    "--enable-avutil",
+    "--enable-avdevice",
+    "--enable-network",
+    "--disable-iconv",
+    "--disable-bzlib",
+    "--disable-lzma",
+    "--disable-zlib",
+    "--disable-schannel"
+  ],
+  "metadata": [
+    {
+      "source": "COPYING.LGPLv2.1",
+      "destination": "LICENSE",
+      "sha256": "246041b6ecf9bc32d718a62c57877c78b5eb397b6467e74ed7ae2626ab189c30"
+    },
+    {
+      "source": "LICENSE.md",
+      "destination": "THIRD_PARTY_NOTICES.txt",
+      "sha256": "cb48bf09a11f5fb576cddb0431c8f5ed0a60157a9ec942adffc13907cbe083f2"
+    }
+  ],
+  "targets": [
+    {
+      "triple": "x86_64-w64-mingw32",
+      "platform": "windows",
+      "arch": "x86_64",
+      "runner": "windows-msys2-mingw64",
+      "status": "supported"
+    }
+  ],
+  "unsupported_targets": [
+    {
+      "triple": "x86_64-unknown-linux-gnu",
+      "status": "unsupported",
+      "reason": "Linux x64 source-build candidate has not been produced or validated yet."
+    },
+    {
+      "triple": "x86_64-unknown-linux-musl",
+      "status": "unsupported",
+      "reason": "Linux musl source-build candidate has not been produced or validated yet."
+    },
+    {
+      "triple": "aarch64-unknown-linux-gnu",
+      "status": "unsupported",
+      "reason": "Linux arm64 source-build candidate has not been produced or validated yet."
+    },
+    {
+      "triple": "x86_64-apple-darwin",
+      "status": "unsupported",
+      "reason": "macOS x64 source-build candidate has not been produced or validated yet."
+    },
+    {
+      "triple": "aarch64-apple-darwin",
+      "status": "unsupported",
+      "reason": "macOS arm64 source-build candidate has not been produced or validated yet."
+    }
+  ]
+}
